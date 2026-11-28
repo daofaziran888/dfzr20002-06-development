@@ -113,7 +113,8 @@ class MemoryStore:
                 self._booth_handover_index.setdefault(booth_no, []).append(row)
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        # 下划线开头的是内部辅助表（卸货时段、导入批次），不作为业务模块展示。
+        return sorted(name for name in self._tables if not name.startswith("_"))
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         if module not in self._tables:

@@ -29,3 +29,12 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class ImportPayload(BaseModel):
+    """批量导入载荷：rows 为结构化行，csv 为原始 CSV 文本，二选一。"""
+
+    rows: list[dict[str, Any]] = Field(default_factory=list)
+    csv: str | None = None
+    source_name: str = ""
+    operator: str = ""
